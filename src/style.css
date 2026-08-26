@@ -1,0 +1,4754 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+  --maroon: #741f2c;
+  --dark-maroon: #4d111b;
+  --deep-maroon: #351017;
+  --gold: #c49a52;
+  --gold-light: #dfc58e;
+
+  --cream: #faf5ec;
+  --cream-dark: #f2e8d9;
+  --white: #fffdf9;
+
+  --text: #302328;
+  --muted: #75686b;
+
+  --border: rgba(116, 31, 44, 0.13);
+
+  --shadow: 0 20px 55px rgba(74, 26, 33, 0.12);
+  --shadow-soft: 0 12px 35px rgba(74, 26, 33, 0.07);
+
+  --transition: all 0.35s ease;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--maroon);
+  color: white;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.biodata {
+  width: 100%;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   PREMIUM NAVBAR
+========================================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+
+  width: 100%;
+
+  background: rgba(250, 245, 236, 0.92);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border-bottom: 1px solid rgba(196, 154, 82, 0.22);
+
+  box-shadow: 0 5px 25px rgba(74, 26, 33, 0.05);
+
+  transition: all 0.35s ease;
+}
+
+
+/* =========================================================
+   NAV CONTAINER
+========================================================= */
+
+.nav-container {
+  width: min(94%, 1800px);
+
+  min-height: 86px;
+
+  margin: auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 50px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+  position: relative;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+  color: var(--maroon);
+
+  white-space: nowrap;
+
+  letter-spacing: 0.3px;
+
+  transition: all 0.35s ease;
+}
+
+
+/* Small gold line under logo */
+
+.logo::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -5px;
+
+  width: 0;
+
+  height: 1.5px;
+
+  background: var(--gold);
+
+  transition: width 0.35s ease;
+}
+
+
+/* Logo hover */
+
+.logo:hover {
+  color: var(--dark-maroon);
+
+  transform: translateY(-1px);
+}
+
+.logo:hover::after {
+  width: 100%;
+}
+
+
+/* =========================================================
+   NAV LINKS
+========================================================= */
+
+.nav-links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 34px;
+}
+
+
+/* =========================================================
+   NAV LINK
+========================================================= */
+
+.nav-links a {
+  position: relative;
+
+  padding: 8px 0;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.3px;
+
+  text-transform: uppercase;
+
+  color: var(--muted);
+
+  transition: all 0.3s ease;
+}
+
+
+/* Gold dot */
+
+.nav-links a::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+
+  bottom: -7px;
+
+  width: 4px;
+
+  height: 4px;
+
+  background: var(--gold);
+
+  border-radius: 50%;
+
+  transform: translateX(-50%) scale(0);
+
+  transition: transform 0.3s ease;
+}
+
+
+/* Gold underline */
+
+.nav-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -9px;
+
+  width: 0;
+
+  height: 1px;
+
+  background: var(--gold);
+
+  transition: width 0.35s ease;
+}
+
+
+/* Hover */
+
+.nav-links a:hover {
+  color: var(--maroon);
+
+  transform: translateY(-1px);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover::before {
+  transform: translateX(-50%) scale(1);
+}
+
+
+/* =========================================================
+   NAVBAR RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .nav-container {
+    width: 94%;
+
+    gap: 25px;
+  }
+
+  .logo {
+    font-size: 29px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+
+    letter-spacing: 1px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    background: rgba(250, 245, 236, 0.96);
+  }
+
+  .nav-container {
+    min-height: 70px;
+
+    justify-content: center;
+  }
+
+  .logo {
+    font-size: 27px;
+  }
+
+  .logo::after {
+    bottom: -3px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+/* =========================================================
+   PREMIUM HERO SECTION
+========================================================= */
+
+.hero {
+  width: min(94%, 1800px);
+
+  min-height: 820px;
+
+  margin: auto;
+
+  padding: 85px 0;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) minmax(500px, 0.85fr);
+
+  align-items: center;
+
+  gap: 100px;
+
+  position: relative;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   HERO BACKGROUND DECORATION
+========================================================= */
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+
+  height: 500px;
+
+  left: -250px;
+
+  top: 80px;
+
+  border-radius: 50%;
+
+  background: rgba(196, 154, 82, 0.055);
+
+  filter: blur(2px);
+
+  z-index: -1;
+}
+
+.hero::after {
+  content: "✦";
+
+  position: absolute;
+
+  right: 45%;
+
+  top: 110px;
+
+  color: var(--gold);
+
+  font-size: 28px;
+
+  opacity: 0.45;
+
+  z-index: -1;
+}
+
+
+/* =========================================================
+   HERO LEFT
+========================================================= */
+
+.hero-left {
+  display: flex;
+
+  align-items: center;
+
+  position: relative;
+}
+
+.hero-content {
+  width: 100%;
+
+  max-width: 850px;
+}
+
+
+/* =========================================================
+   SMALL TITLE
+========================================================= */
+
+.hero-small-text {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  color: var(--gold);
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 4px;
+
+  margin-bottom: 27px;
+}
+
+.hero-small-text::before,
+.hero-small-text::after {
+  content: "";
+
+  width: 28px;
+
+  height: 1px;
+
+  background: var(--gold);
+
+  display: inline-block;
+}
+
+
+/* =========================================================
+   MAIN NAME
+========================================================= */
+
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+
+  color: var(--dark-maroon);
+
+  font-size: clamp(90px, 8vw, 145px);
+
+  line-height: 0.78;
+
+  font-weight: 600;
+
+  margin-bottom: 38px;
+
+  letter-spacing: -3px;
+
+  position: relative;
+}
+
+
+/* First name */
+
+.hero h1 {
+  text-shadow: 0 8px 25px rgba(74, 26, 33, 0.05);
+}
+
+
+/* Surname */
+
+.hero h1 span {
+  color: var(--maroon);
+
+  position: relative;
+
+  display: inline-block;
+}
+
+
+/* Gold line below surname */
+
+.hero h1 span::after {
+  content: "";
+
+  position: absolute;
+
+  left: 5px;
+
+  bottom: -12px;
+
+  width: 75px;
+
+  height: 2px;
+
+  background: var(--gold);
+}
+
+
+/* =========================================================
+   DESIGNATION
+========================================================= */
+
+.designation {
+  max-width: 620px;
+
+  color: var(--maroon);
+
+  font-size: 20px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  margin-bottom: 20px;
+
+  position: relative;
+
+  padding-left: 18px;
+}
+
+.designation::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 7px;
+
+  width: 3px;
+
+  height: 70%;
+
+  background: var(--gold);
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+========================================================= */
+
+.hero-description {
+  max-width: 680px;
+
+  color: var(--muted);
+
+  font-size: 16px;
+
+  line-height: 1.95;
+
+  margin-bottom: 32px;
+}
+
+
+/* =========================================================
+   HERO RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 0.8fr);
+
+    gap: 55px;
+
+    min-height: 720px;
+  }
+
+  .hero h1 {
+    font-size: 90px;
+  }
+
+  .designation {
+    font-size: 18px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE HERO
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero {
+    width: 100%;
+
+    min-height: auto;
+
+    padding: 70px 25px 95px;
+
+    grid-template-columns: 1fr;
+
+    text-align: center;
+
+    gap: 60px;
+  }
+
+
+  /* Remove large desktop decoration */
+
+  .hero::before {
+    width: 350px;
+
+    height: 350px;
+
+    left: -190px;
+
+    top: 50px;
+  }
+
+  .hero::after {
+    right: 12%;
+
+    top: 70px;
+
+    font-size: 22px;
+  }
+
+
+  .hero-content {
+    max-width: 700px;
+
+    margin: auto;
+  }
+
+
+  /* Small title */
+
+  .hero-small-text {
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    gap: 9px;
+
+    margin-bottom: 22px;
+  }
+
+  .hero-small-text::before,
+  .hero-small-text::after {
+    width: 18px;
+  }
+
+
+  /* Name */
+
+  .hero h1 {
+    font-size: clamp(65px, 18vw, 100px);
+
+    line-height: 0.82;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 32px;
+  }
+
+  .hero h1 span::after {
+    width: 55px;
+
+    bottom: -8px;
+
+    left: 2px;
+  }
+
+
+  /* Designation */
+
+  .designation {
+    max-width: 600px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    padding-left: 0;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+  }
+
+  .designation::before {
+    display: none;
+  }
+
+
+  /* Description */
+
+  .hero-description {
+    max-width: 600px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    font-size: 14px;
+
+    line-height: 1.85;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .hero {
+    padding: 60px 18px 80px;
+
+    gap: 50px;
+  }
+
+  .hero-small-text {
+    font-size: 9px;
+
+    letter-spacing: 2.5px;
+  }
+
+  .hero h1 {
+    font-size: 62px;
+
+    letter-spacing: -1px;
+  }
+
+  .hero h1 span::after {
+    width: 45px;
+  }
+
+  .designation {
+    font-size: 15px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   PREMIUM HERO DETAILS
+========================================================= */
+
+.hero-details {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-bottom: 36px;
+}
+
+
+/* =========================================================
+   DETAIL CARD
+========================================================= */
+
+.hero-detail {
+  position: relative;
+
+  min-width: 175px;
+
+  padding: 17px 22px 18px;
+
+  background: rgba(255, 253, 249, 0.82);
+
+  border: 1px solid rgba(196, 154, 82, 0.22);
+
+  border-left: 2px solid var(--gold);
+
+  box-shadow: 0 10px 30px rgba(74, 26, 33, 0.06);
+
+  overflow: hidden;
+
+  transition: all 0.35s ease;
+}
+
+
+/* Small gold corner */
+
+.hero-detail::after {
+  content: "";
+
+  position: absolute;
+
+  width: 28px;
+
+  height: 28px;
+
+  right: -15px;
+
+  bottom: -15px;
+
+  border: 1px solid rgba(196, 154, 82, 0.35);
+
+  transform: rotate(45deg);
+
+  transition: all 0.35s ease;
+}
+
+
+/* Top gold line */
+
+.hero-detail::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 0;
+
+  height: 2px;
+
+  background: var(--gold);
+
+  transition: width 0.35s ease;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.hero-detail:hover {
+  transform: translateY(-5px);
+
+  background: var(--white);
+
+  border-color: rgba(196, 154, 82, 0.45);
+
+  box-shadow: 0 18px 40px rgba(74, 26, 33, 0.11);
+}
+
+.hero-detail:hover::before {
+  width: 100%;
+}
+
+.hero-detail:hover::after {
+  transform: rotate(45deg) scale(1.2);
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.hero-detail span {
+  display: block;
+
+  color: var(--gold);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   VALUE
+========================================================= */
+
+.hero-detail strong {
+  display: block;
+
+  color: var(--dark-maroon);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 23px;
+
+  font-weight: 600;
+
+  line-height: 1.25;
+}
+
+
+/* =========================================================
+   HERO DETAILS — TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .hero-details {
+    gap: 12px;
+  }
+
+  .hero-detail {
+    min-width: 150px;
+
+    padding: 15px 18px;
+  }
+
+  .hero-detail strong {
+    font-size: 20px;
+  }
+}
+
+
+/* =========================================================
+   HERO DETAILS — MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero-details {
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+  }
+
+  .hero-detail {
+    min-width: 150px;
+
+    padding: 15px 18px;
+
+    text-align: left;
+  }
+
+  .hero-detail strong {
+    font-size: 20px;
+  }
+}
+
+
+/* =========================================================
+   HERO DETAILS — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .hero-details {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .hero-detail {
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 15px 18px;
+  }
+
+  .hero-detail strong {
+    font-size: 21px;
+  }
+}
+/* =========================================================
+   PREMIUM HERO BUTTONS
+========================================================= */
+
+.hero-buttons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-top: 4px;
+}
+
+
+/* =========================================================
+   COMMON BUTTON STYLE
+========================================================= */
+
+.primary-button,
+.secondary-button,
+.kundli-button,
+.whatsapp-button {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 52px;
+
+  padding: 0 30px;
+
+  overflow: hidden;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+
+  transition: all 0.35s ease;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
+.primary-button {
+  color: #fff;
+
+  background: var(--maroon);
+
+  border: 1px solid var(--maroon);
+
+  box-shadow: 0 10px 25px rgba(116, 31, 44, 0.15);
+}
+
+
+/* Gold shine */
+
+.primary-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -110%;
+
+  width: 70%;
+
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  transition: left 0.55s ease;
+}
+
+
+.primary-button:hover::before {
+  left: 140%;
+}
+
+
+.primary-button:hover {
+  background: var(--dark-maroon);
+
+  transform: translateY(-4px);
+
+  box-shadow: 0 16px 32px rgba(116, 31, 44, 0.24);
+}
+
+
+/* =========================================================
+   SECONDARY BUTTON
+========================================================= */
+
+.secondary-button {
+  color: var(--maroon);
+
+  background: transparent;
+
+  border: 1px solid rgba(116, 31, 44, 0.5);
+}
+
+
+/* Gold fill animation */
+
+.secondary-button::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 0;
+
+  background: var(--maroon);
+
+  transition: width 0.35s ease;
+
+  z-index: -1;
+}
+
+
+.secondary-button:hover {
+  color: white;
+
+  border-color: var(--maroon);
+
+  transform: translateY(-4px);
+
+  box-shadow: 0 14px 30px rgba(116, 31, 44, 0.16);
+}
+
+
+.secondary-button:hover::before {
+  width: 100%;
+}
+
+
+/* =========================================================
+   BUTTON ARROW FEEL
+========================================================= */
+
+.primary-button,
+.secondary-button {
+  gap: 8px;
+}
+
+
+/* =========================================================
+   MOBILE BUTTONS
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero-buttons {
+    justify-content: center;
+
+    gap: 12px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 50px;
+
+    padding: 0 25px;
+
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .hero-buttons {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+
+    min-height: 52px;
+  }
+}
+/* =========================================================
+   PREMIUM HERO PHOTO
+========================================================= */
+
+.hero-right {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 680px;
+}
+
+
+/* =========================================================
+   PHOTO FRAME
+========================================================= */
+
+.photo-frame {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(560px, 100%);
+
+  height: 680px;
+
+  padding: 11px;
+
+  background: var(--white);
+
+  border: 1px solid rgba(196, 154, 82, 0.28);
+
+  box-shadow:
+    0 30px 70px rgba(74, 26, 33, 0.16),
+    0 8px 20px rgba(74, 26, 33, 0.06);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+
+/* =========================================================
+   GOLD INNER FRAME
+========================================================= */
+
+.photo-frame::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 7px;
+
+  border: 1px solid rgba(196, 154, 82, 0.42);
+
+  pointer-events: none;
+
+  z-index: 3;
+}
+
+
+/* =========================================================
+   PHOTO
+========================================================= */
+
+.profile-photo {
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  object-position: center center;
+
+  transition:
+    transform 0.7s ease,
+    filter 0.5s ease;
+}
+
+
+/* =========================================================
+   PHOTO HOVER
+========================================================= */
+
+.photo-frame:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 40px 85px rgba(74, 26, 33, 0.20),
+    0 12px 30px rgba(196, 154, 82, 0.10);
+}
+
+.photo-frame:hover .profile-photo {
+  transform: scale(1.025);
+}
+
+
+/* =========================================================
+   GOLD DECORATIVE FRAME
+========================================================= */
+
+.photo-decoration {
+  position: absolute;
+
+  z-index: 1;
+
+  width: min(560px, 100%);
+
+  height: 680px;
+
+  right: -28px;
+
+  bottom: -28px;
+
+  border: 1px solid var(--gold);
+
+  pointer-events: none;
+
+  opacity: 0.8;
+
+  transition: all 0.5s ease;
+}
+
+
+/* Decorative frame hover */
+
+.photo-frame:hover + .photo-decoration {
+  right: -34px;
+
+  bottom: -34px;
+
+  opacity: 1;
+}
+
+
+/* =========================================================
+   SMALL GOLD CORNERS
+========================================================= */
+
+.photo-frame::after {
+  content: "";
+
+  position: absolute;
+
+  right: 18px;
+
+  top: 18px;
+
+  width: 35px;
+
+  height: 35px;
+
+  border-top: 2px solid var(--gold);
+
+  border-right: 2px solid var(--gold);
+
+  z-index: 4;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .hero-right {
+    min-height: 520px;
+  }
+
+  .photo-frame {
+    width: min(450px, 100%);
+
+    height: 540px;
+  }
+
+  .photo-decoration {
+    width: min(450px, 100%);
+
+    height: 540px;
+
+    right: -20px;
+
+    bottom: -20px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero-right {
+    width: 100%;
+
+    min-height: auto;
+
+    padding: 0 5px;
+  }
+
+  .photo-frame {
+    width: min(430px, 90vw);
+
+    height: 520px;
+
+    padding: 9px;
+  }
+
+  .photo-frame::before {
+    inset: 6px;
+  }
+
+  .photo-decoration {
+    width: min(430px, 90vw);
+
+    height: 520px;
+
+    right: 0;
+
+    bottom: -18px;
+  }
+
+  .photo-frame::after {
+    right: 15px;
+
+    top: 15px;
+
+    width: 28px;
+
+    height: 28px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .hero-right {
+    padding: 0;
+  }
+
+  .photo-frame {
+    width: 90vw;
+
+    height: 440px;
+
+    padding: 8px;
+  }
+
+  .photo-frame::before {
+    inset: 5px;
+  }
+
+  .photo-decoration {
+    width: 90vw;
+
+    height: 440px;
+
+    right: 0;
+
+    bottom: -15px;
+  }
+
+  .photo-frame::after {
+    right: 13px;
+
+    top: 13px;
+
+    width: 24px;
+
+    height: 24px;
+  }
+}
+
+
+/* =========================================================
+   GENERAL SECTION
+========================================================= */
+
+.section {
+  width: min(94%, 1800px);
+
+  margin: auto;
+
+  padding: 130px 0;
+}
+
+.section-title {
+  text-align: center;
+
+  margin-bottom: 70px;
+}
+
+.section-label {
+  color: var(--gold);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+}
+
+.section-title h2 {
+  font-family: "Cormorant Garamond", serif;
+
+  color: var(--dark-maroon);
+
+  font-size: clamp(55px, 5vw, 80px);
+
+  line-height: 1;
+  font-weight: 600;
+
+  margin: 12px 0 18px;
+}
+
+.title-line {
+  width: 70px;
+  height: 2px;
+
+  margin: auto;
+
+  background: var(--gold);
+
+  position: relative;
+}
+
+.title-line::before,
+.title-line::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  background: var(--gold);
+
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.title-line::before {
+  left: -10px;
+}
+
+.title-line::after {
+  right: -10px;
+}
+
+.section-subtitle {
+  max-width: 850px;
+
+  margin: 22px auto 0;
+
+  color: var(--muted);
+
+  font-size: 17px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   PREMIUM ABOUT SECTION
+========================================================= */
+
+.about-section {
+  position: relative;
+
+  text-align: center;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SUBTLE BACKGROUND DECORATION
+========================================================= */
+
+.about-section::before {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+
+  height: 260px;
+
+  left: -130px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border: 1px solid rgba(196, 154, 82, 0.12);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+.about-section::after {
+  content: "✦";
+
+  position: absolute;
+
+  right: 8%;
+
+  top: 28%;
+
+  color: var(--gold);
+
+  font-size: 22px;
+
+  opacity: 0.35;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   ABOUT CONTENT
+========================================================= */
+
+.about-content {
+  width: min(1000px, 100%);
+
+  margin: auto;
+
+  position: relative;
+
+  padding: 10px 30px 20px;
+}
+
+
+/* =========================================================
+   DECORATIVE QUOTE
+========================================================= */
+
+.about-content::before {
+  content: "“";
+
+  display: block;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 105px;
+
+  font-weight: 600;
+
+  line-height: 0.45;
+
+  color: var(--gold);
+
+  margin-bottom: 28px;
+
+  opacity: 0.85;
+}
+
+
+/* =========================================================
+   ABOUT PARAGRAPHS
+========================================================= */
+
+.about-content p {
+  position: relative;
+
+  color: var(--muted);
+
+  font-size: 17px;
+
+  line-height: 2.05;
+
+  margin: 0 auto 24px;
+
+  max-width: 900px;
+}
+
+
+/* =========================================================
+   FIRST PARAGRAPH
+========================================================= */
+
+.about-content p:first-of-type {
+  color: var(--dark-maroon);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 27px;
+
+  font-weight: 500;
+
+  line-height: 1.65;
+
+  max-width: 850px;
+
+  margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   LAST PARAGRAPH
+========================================================= */
+
+.about-content p:last-of-type {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   GOLD DIVIDER
+========================================================= */
+
+.about-content::after {
+  content: "";
+
+  display: block;
+
+  width: 55px;
+
+  height: 1px;
+
+  margin: 34px auto 0;
+
+  background: var(--gold);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .about-content {
+    max-width: 850px;
+
+    padding: 10px 20px 20px;
+  }
+
+  .about-content::before {
+    font-size: 90px;
+
+    margin-bottom: 25px;
+  }
+
+  .about-content p {
+    font-size: 16px;
+
+    line-height: 1.95;
+  }
+
+  .about-content p:first-of-type {
+    font-size: 25px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .about-section::before {
+    width: 180px;
+
+    height: 180px;
+
+    left: -100px;
+  }
+
+  .about-section::after {
+    right: 8%;
+
+    top: 18%;
+
+    font-size: 18px;
+  }
+
+  .about-content {
+    width: 100%;
+
+    padding: 5px 8px 15px;
+  }
+
+  .about-content::before {
+    font-size: 80px;
+
+    margin-bottom: 22px;
+  }
+
+  .about-content p {
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+  }
+
+  .about-content p:first-of-type {
+    font-size: 23px;
+
+    line-height: 1.55;
+
+    margin-bottom: 24px;
+  }
+
+  .about-content::after {
+    margin-top: 28px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .about-content {
+    padding-left: 0;
+
+    padding-right: 0;
+  }
+
+  .about-content::before {
+    font-size: 70px;
+
+    margin-bottom: 20px;
+  }
+
+  .about-content p {
+    font-size: 13px;
+
+    line-height: 1.85;
+  }
+
+  .about-content p:first-of-type {
+    font-size: 21px;
+
+    line-height: 1.5;
+  }
+}
+/* =========================================================
+   PREMIUM PERSONAL / FAMILY / PREFERENCES BACKGROUND
+========================================================= */
+
+.personal-section,
+.family-section,
+.preferences-section {
+  position: relative;
+
+  width: 100%;
+
+  max-width: none;
+
+  padding-left: 5%;
+
+  padding-right: 5%;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.62),
+      rgba(250, 245, 236, 0.55)
+    );
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SECTION BACKGROUND DECORATION
+========================================================= */
+
+.personal-section::before,
+.family-section::before,
+.preferences-section::before {
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+
+  height: 420px;
+
+  right: -220px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border: 1px solid rgba(196, 154, 82, 0.10);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+.personal-section::after,
+.family-section::after,
+.preferences-section::after {
+  content: "✦";
+
+  position: absolute;
+
+  left: 4%;
+
+  top: 18%;
+
+  color: var(--gold);
+
+  font-size: 18px;
+
+  opacity: 0.28;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   PERSONAL DETAILS GRID
+========================================================= */
+
+.details-grid {
+  position: relative;
+
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 24px;
+}
+
+
+/* =========================================================
+   PERSONAL DETAIL CARD
+========================================================= */
+
+.detail-card {
+  position: relative;
+
+  min-height: 190px;
+
+  padding: 34px 32px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(255, 253, 249, 0.90)
+    );
+
+  border: 1px solid rgba(116, 31, 44, 0.10);
+
+  box-shadow:
+    0 12px 35px rgba(74, 26, 33, 0.055),
+    0 2px 8px rgba(74, 26, 33, 0.025);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+
+/* =========================================================
+   GOLD TOP LINE
+========================================================= */
+
+.detail-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 100%;
+
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--gold),
+      rgba(196, 154, 82, 0.25)
+    );
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition: transform 0.45s ease;
+}
+
+
+/* =========================================================
+   GOLD CORNER DECORATION
+========================================================= */
+
+.detail-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 48px;
+
+  height: 48px;
+
+  right: -25px;
+
+  bottom: -25px;
+
+  border: 1px solid rgba(196, 154, 82, 0.35);
+
+  transform: rotate(45deg);
+
+  transition:
+    transform 0.45s ease,
+    border-color 0.45s ease;
+}
+
+
+/* =========================================================
+   CARD HOVER
+========================================================= */
+
+.detail-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(196, 154, 82, 0.35);
+
+  box-shadow:
+    0 22px 50px rgba(74, 26, 33, 0.11),
+    0 5px 15px rgba(196, 154, 82, 0.08);
+}
+
+
+.detail-card:hover::before {
+  transform: scaleX(1);
+}
+
+
+.detail-card:hover::after {
+  transform: rotate(45deg) scale(1.15);
+
+  border-color: rgba(196, 154, 82, 0.65);
+}
+
+
+/* =========================================================
+   PERSONAL DETAIL LABEL
+========================================================= */
+
+.detail-card span {
+  position: relative;
+
+  display: inline-block;
+
+  width: fit-content;
+
+  color: var(--gold);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2.5px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 9px;
+}
+
+
+/* Tiny gold line after label */
+
+.detail-card span::after {
+  content: "";
+
+  display: inline-block;
+
+  width: 20px;
+
+  height: 1px;
+
+  margin-left: 8px;
+
+  vertical-align: middle;
+
+  background: rgba(196, 154, 82, 0.65);
+}
+
+
+/* =========================================================
+   PERSONAL DETAIL VALUE
+========================================================= */
+
+.detail-card h3 {
+  color: var(--dark-maroon);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 32px;
+
+  font-weight: 600;
+
+  line-height: 1.25;
+
+  margin: 0;
+
+  transition: color 0.3s ease;
+}
+
+
+.detail-card:hover h3 {
+  color: var(--maroon);
+}
+
+
+/* =========================================================
+   SPECIAL GOLD NUMBER / SYMBOL EFFECT
+========================================================= */
+
+.detail-card:nth-child(1)::after {
+  content: "01";
+}
+
+.detail-card:nth-child(2)::after {
+  content: "02";
+}
+
+.detail-card:nth-child(3)::after {
+  content: "03";
+}
+
+.detail-card:nth-child(4)::after {
+  content: "04";
+}
+
+.detail-card:nth-child(5)::after {
+  content: "05";
+}
+
+.detail-card:nth-child(6)::after {
+  content: "06";
+}
+
+.detail-card::after {
+  position: absolute;
+
+  right: 20px;
+
+  bottom: 12px;
+
+  width: auto;
+
+  height: auto;
+
+  border: none;
+
+  transform: none;
+
+  color: rgba(196, 154, 82, 0.16);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 42px;
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+
+.detail-card:hover::after {
+  color: rgba(196, 154, 82, 0.30);
+
+  transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+  }
+
+  .detail-card {
+    min-height: 175px;
+
+    padding: 30px;
+  }
+
+  .detail-card h3 {
+    font-size: 30px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .personal-section,
+  .family-section,
+  .preferences-section {
+    padding-left: 25px;
+
+    padding-right: 25px;
+  }
+
+
+  .personal-section::before,
+  .family-section::before,
+  .preferences-section::before {
+    width: 260px;
+
+    height: 260px;
+
+    right: -150px;
+  }
+
+
+  .details-grid {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+
+  .detail-card {
+    min-height: 145px;
+
+    padding: 27px 25px;
+  }
+
+
+  .detail-card h3 {
+    font-size: 29px;
+
+    line-height: 1.2;
+
+    max-width: 90%;
+  }
+
+
+  .detail-card::after {
+    font-size: 38px;
+
+    right: 18px;
+
+    bottom: 10px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .personal-section,
+  .family-section,
+  .preferences-section {
+    padding-left: 18px;
+
+    padding-right: 18px;
+  }
+
+
+  .detail-card {
+    min-height: 135px;
+
+    padding: 24px 22px;
+  }
+
+
+  .detail-card span {
+    font-size: 8px;
+
+    letter-spacing: 2px;
+  }
+
+
+  .detail-card h3 {
+    font-size: 26px;
+  }
+}
+
+/* =========================================================
+   PREMIUM EDUCATION & PROFESSION
+========================================================= */
+
+.education-content {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 30px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   EDUCATION / CAREER CARDS
+========================================================= */
+
+.education-card,
+.career-card {
+  position: relative;
+
+  min-height: 360px;
+
+  padding: 48px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(255, 253, 249, 0.92)
+    );
+
+  border: 1px solid rgba(116, 31, 44, 0.10);
+
+  box-shadow:
+    0 15px 40px rgba(74, 26, 33, 0.06),
+    0 3px 10px rgba(74, 26, 33, 0.025);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+
+/* =========================================================
+   GOLD TOP ACCENT
+========================================================= */
+
+.education-card::before,
+.career-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 100%;
+
+  height: 4px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--gold),
+      rgba(196, 154, 82, 0.15)
+    );
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition: transform 0.45s ease;
+}
+
+
+/* =========================================================
+   LARGE BACKGROUND NUMBER
+========================================================= */
+
+.education-card::after,
+.career-card::after {
+  position: absolute;
+
+  right: 25px;
+
+  bottom: 10px;
+
+  width: auto;
+
+  height: auto;
+
+  border: none;
+
+  border-radius: 0;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 100px;
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  color: rgba(196, 154, 82, 0.10);
+
+  pointer-events: none;
+
+  transition:
+    color 0.4s ease,
+    transform 0.4s ease;
+}
+
+
+.education-card::after {
+  content: "01";
+}
+
+
+.career-card::after {
+  content: "02";
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.education-card:hover,
+.career-card:hover {
+  transform: translateY(-9px);
+
+  border-color: rgba(196, 154, 82, 0.30);
+
+  box-shadow:
+    0 25px 55px rgba(74, 26, 33, 0.12),
+    0 5px 15px rgba(196, 154, 82, 0.08);
+}
+
+
+.education-card:hover::before,
+.career-card:hover::before {
+  transform: scaleX(1);
+}
+
+
+.education-card:hover::after,
+.career-card:hover::after {
+  color: rgba(196, 154, 82, 0.20);
+
+  transform: translateY(-5px);
+}
+
+
+/* =========================================================
+   CARD LABEL
+========================================================= */
+
+.education-card > span,
+.career-card > span {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--gold);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 2.8px;
+
+  text-transform: uppercase;
+}
+
+
+/* Gold line beside EDUCATION / PROFESSION */
+
+.education-card > span::after,
+.career-card > span::after {
+  content: "";
+
+  width: 28px;
+
+  height: 1px;
+
+  background: var(--gold);
+
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.education-card h3,
+.career-card h3 {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 80%;
+
+  font-family: "Cormorant Garamond", serif;
+
+  color: var(--dark-maroon);
+
+  font-size: 48px;
+
+  font-weight: 600;
+
+  line-height: 1.05;
+
+  margin: 18px 0 12px;
+
+  transition: color 0.3s ease;
+}
+
+
+.education-card:hover h3,
+.career-card:hover h3 {
+  color: var(--maroon);
+}
+
+
+/* =========================================================
+   UNIVERSITY / JOB DESCRIPTION
+========================================================= */
+
+.education-card p,
+.career-card p {
+  position: relative;
+
+  z-index: 2;
+
+  color: var(--muted);
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  line-height: 1.8;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   EXTRA DETAILS
+========================================================= */
+
+.education-card small,
+.career-card small {
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
+  width: fit-content;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  margin-top: 11px;
+
+  padding-left: 18px;
+}
+
+
+/* Small gold bullet */
+
+.education-card small::before,
+.career-card small::before {
+  content: "✦";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  color: var(--gold);
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   EDUCATION CARD - SLIGHT WARM TINT
+========================================================= */
+
+.education-card {
+  background:
+    linear-gradient(
+      145deg,
+      #fffdf9 0%,
+      #fbf4e9 100%
+    );
+}
+
+
+/* =========================================================
+   CAREER CARD - SLIGHT MAROON TINT
+========================================================= */
+
+.career-card {
+  background:
+    linear-gradient(
+      145deg,
+      #fffdf9 0%,
+      #f8eeeb 100%
+    );
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .education-content {
+    gap: 22px;
+  }
+
+  .education-card,
+  .career-card {
+    min-height: 340px;
+
+    padding: 38px;
+  }
+
+  .education-card h3,
+  .career-card h3 {
+    font-size: 42px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .education-content {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .education-card,
+  .career-card {
+    min-height: 320px;
+
+    padding: 32px 28px;
+  }
+
+  .education-card h3,
+  .career-card h3 {
+    max-width: 85%;
+
+    font-size: 40px;
+  }
+
+  .education-card::after,
+  .career-card::after {
+    font-size: 85px;
+
+    right: 20px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .education-card,
+  .career-card {
+    min-height: 300px;
+
+    padding: 28px 23px;
+  }
+
+  .education-card h3,
+  .career-card h3 {
+    font-size: 35px;
+
+    max-width: 90%;
+  }
+
+  .education-card p,
+  .career-card p {
+    font-size: 14px;
+  }
+
+  .education-card small,
+  .career-card small {
+    font-size: 12px;
+  }
+
+  .education-card::after,
+  .career-card::after {
+    font-size: 70px;
+
+    right: 15px;
+
+    bottom: 8px;
+  }
+}
+/* =========================================================
+   FAMILY — ELEGANT FAMILY PROFILE
+========================================================= */
+
+.family-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 22px;
+
+  position: relative;
+}
+
+
+/* FAMILY CARD */
+
+.family-card {
+  position: relative;
+
+  min-height: 155px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 30px 34px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(250, 245, 236, 0.82)
+    );
+
+  border: 1px solid rgba(116, 31, 44, 0.10);
+
+  box-shadow:
+    0 12px 35px rgba(74, 26, 33, 0.06);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+
+/* GOLD SIDE ACCENT */
+
+.family-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 4px;
+
+  height: 100%;
+
+  background: var(--gold);
+
+  transform: scaleY(0);
+
+  transform-origin: bottom;
+
+  transition: transform 0.4s ease;
+}
+
+
+/* DECORATIVE NUMBER */
+
+.family-card::after {
+  position: absolute;
+
+  right: 20px;
+
+  bottom: 5px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 70px;
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  color: rgba(196, 154, 82, 0.08);
+
+  pointer-events: none;
+
+  transition: color 0.4s ease;
+}
+
+.family-card:nth-child(1)::after {
+  content: "01";
+}
+
+.family-card:nth-child(2)::after {
+  content: "02";
+}
+
+.family-card:nth-child(3)::after {
+  content: "03";
+}
+
+.family-card:nth-child(4)::after {
+  content: "04";
+}
+
+.family-card:nth-child(5)::after {
+  content: "05";
+}
+
+
+/* HOVER */
+
+.family-card:hover {
+  transform: translateY(-7px);
+
+  border-color: rgba(196, 154, 82, 0.35);
+
+  box-shadow:
+    0 22px 50px rgba(74, 26, 33, 0.11);
+}
+
+.family-card:hover::before {
+  transform: scaleY(1);
+}
+
+.family-card:hover::after {
+  color: rgba(196, 154, 82, 0.18);
+}
+
+
+/* FAMILY ICON */
+
+.family-icon {
+  position: relative;
+
+  z-index: 2;
+
+  width: 68px;
+
+  height: 68px;
+
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 1px solid rgba(196, 154, 82, 0.65);
+
+  color: var(--maroon);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(196, 154, 82, 0.14),
+      rgba(196, 154, 82, 0.03)
+    );
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+
+.family-icon::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 5px;
+
+  border: 1px solid rgba(196, 154, 82, 0.25);
+}
+
+
+.family-card:hover .family-icon {
+  transform: rotate(3deg) scale(1.04);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(196, 154, 82, 0.22),
+      rgba(196, 154, 82, 0.05)
+    );
+}
+
+
+/* FAMILY TEXT */
+
+.family-card > div:last-child {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+.family-card span {
+  color: var(--gold);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2.5px;
+
+  text-transform: uppercase;
+}
+
+
+.family-card h3 {
+  color: var(--dark-maroon);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 23px;
+
+  font-weight: 600;
+
+  line-height: 1.35;
+
+  margin-top: 6px;
+
+  max-width: 480px;
+}
+
+
+/* =========================================================
+   HOBBIES — ELEGANT INTEREST PILLS
+========================================================= */
+
+.hobbies-section {
+  position: relative;
+}
+
+
+.hobbies-list {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: stretch;
+
+  flex-wrap: wrap;
+
+  gap: 18px;
+}
+
+
+.hobby-card {
+  position: relative;
+
+  min-width: 220px;
+
+  padding: 20px 28px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  border: 1px solid rgba(196, 154, 82, 0.35);
+
+  box-shadow:
+    0 8px 25px rgba(74, 26, 33, 0.04);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+.hobby-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(196, 154, 82, 0.10),
+      transparent
+    );
+
+  transform: translateX(-100%);
+
+  transition: transform 0.5s ease;
+}
+
+
+.hobby-card:hover {
+  transform: translateY(-6px);
+
+  background: white;
+
+  border-color: var(--gold);
+
+  box-shadow:
+    0 16px 35px rgba(74, 26, 33, 0.09);
+}
+
+
+.hobby-card:hover::before {
+  transform: translateX(100%);
+}
+
+
+.hobby-card span {
+  position: relative;
+
+  z-index: 2;
+
+  width: 32px;
+
+  height: 32px;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 1px solid rgba(196, 154, 82, 0.45);
+
+  color: var(--gold);
+
+  font-size: 13px;
+
+  border-radius: 50%;
+}
+
+
+.hobby-card p {
+  position: relative;
+
+  z-index: 2;
+
+  color: var(--dark-maroon);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   PARTNER PREFERENCES — PREMIUM CARDS
+========================================================= */
+
+.preferences-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+
+.preference-card {
+  position: relative;
+
+  min-height: 225px;
+
+  padding: 34px 30px;
+
+  background:
+    linear-gradient(
+      150deg,
+      white,
+      rgba(250, 245, 236, 0.88)
+    );
+
+  border: 1px solid rgba(116, 31, 44, 0.10);
+
+  box-shadow:
+    0 12px 32px rgba(74, 26, 33, 0.05);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+
+/* TOP GOLD LINE */
+
+.preference-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 30px;
+
+  right: 30px;
+
+  top: 0;
+
+  height: 3px;
+
+  background: var(--gold);
+
+  transform: scaleX(0);
+
+  transform-origin: center;
+
+  transition: transform 0.4s ease;
+}
+
+
+/* BACKGROUND SYMBOL */
+
+.preference-card::after {
+  position: absolute;
+
+  right: 15px;
+
+  bottom: -5px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 90px;
+
+  line-height: 1;
+
+  color: rgba(116, 31, 44, 0.045);
+
+  pointer-events: none;
+}
+
+
+.preference-card:nth-child(1)::after {
+  content: "E";
+}
+
+.preference-card:nth-child(2)::after {
+  content: "N";
+}
+
+.preference-card:nth-child(3)::after {
+  content: "V";
+}
+
+.preference-card:nth-child(4)::after {
+  content: "♥";
+}
+
+
+/* HOVER */
+
+.preference-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(196, 154, 82, 0.4);
+
+  box-shadow:
+    0 22px 45px rgba(74, 26, 33, 0.10);
+}
+
+
+.preference-card:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* LABEL */
+
+.preference-card span {
+  position: relative;
+
+  z-index: 2;
+
+  color: var(--gold);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 2.5px;
+
+  text-transform: uppercase;
+}
+
+
+/* SMALL LINE */
+
+.preference-card span::after {
+  content: "";
+
+  display: block;
+
+  width: 25px;
+
+  height: 1px;
+
+  margin-top: 10px;
+
+  background: var(--gold);
+
+  opacity: 0.55;
+}
+
+
+/* TEXT */
+
+.preference-card h3 {
+  position: relative;
+
+  z-index: 2;
+
+  color: var(--dark-maroon);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 23px;
+
+  font-weight: 600;
+
+  line-height: 1.45;
+
+  margin-top: 17px;
+}
+
+
+/* =========================================================
+   GALLERY — EDITORIAL / MAGAZINE STYLE
+========================================================= */
+
+.gallery-grid {
+  display: grid;
+
+  grid-template-columns: 1.45fr 1fr 1fr;
+
+  grid-template-rows: 300px 300px;
+
+  gap: 18px;
+}
+
+
+.gallery-item {
+  position: relative;
+
+  overflow: hidden;
+
+  background: var(--cream-dark);
+
+  box-shadow:
+    0 12px 30px rgba(74, 26, 33, 0.08);
+}
+
+
+.gallery-item.large {
+  grid-row: span 2;
+}
+
+
+/* IMAGE */
+
+.gallery-item img {
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
+}
+
+
+/* DARK OVERLAY */
+
+.gallery-item::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(77, 17, 27, 0.32),
+      transparent 45%
+    );
+
+  opacity: 0;
+
+  transition: opacity 0.45s ease;
+
+  pointer-events: none;
+}
+
+
+/* GOLD FRAME */
+
+.gallery-item::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 12px;
+
+  z-index: 3;
+
+  border: 1px solid rgba(255, 255, 255, 0);
+
+  transition:
+    border-color 0.45s ease,
+    inset 0.45s ease;
+
+  pointer-events: none;
+}
+
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+
+  filter: saturate(1.05);
+}
+
+
+.gallery-item:hover::before {
+  opacity: 1;
+}
+
+
+.gallery-item:hover::after {
+  inset: 18px;
+
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .family-grid {
+    gap: 18px;
+  }
+
+  .family-card {
+    padding: 26px;
+  }
+
+  .family-card h3 {
+    font-size: 21px;
+  }
+
+  .preferences-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-rows: 280px 280px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .family-grid {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .family-card {
+    min-height: 135px;
+
+    padding: 24px;
+
+    gap: 18px;
+  }
+
+  .family-icon {
+    width: 58px;
+
+    height: 58px;
+
+    font-size: 26px;
+  }
+
+  .family-card h3 {
+    font-size: 20px;
+  }
+
+
+  .hobbies-list {
+    gap: 12px;
+  }
+
+  .hobby-card {
+    min-width: 0;
+
+    width: calc(50% - 6px);
+
+    padding: 17px 12px;
+  }
+
+  .hobby-card p {
+    font-size: 12px;
+  }
+
+
+  .preferences-grid {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .preference-card {
+    min-height: 170px;
+
+    padding: 28px;
+  }
+
+  .preference-card h3 {
+    font-size: 21px;
+
+    max-width: 85%;
+  }
+
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-rows: 240px 240px 240px;
+
+    gap: 12px;
+  }
+
+  .gallery-item.large {
+    grid-column: span 2;
+
+    grid-row: span 1;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .family-card {
+    padding: 21px;
+
+    gap: 15px;
+  }
+
+  .family-icon {
+    width: 52px;
+
+    height: 52px;
+
+    font-size: 23px;
+  }
+
+  .family-card h3 {
+    font-size: 18px;
+  }
+
+  .family-card span {
+    font-size: 8px;
+
+    letter-spacing: 2px;
+  }
+
+
+  .hobby-card {
+    width: 100%;
+  }
+
+
+  .preference-card {
+    min-height: 155px;
+
+    padding: 25px;
+  }
+
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+
+    grid-template-rows: repeat(4, 280px);
+  }
+
+  .gallery-item.large {
+    grid-column: span 1;
+  }
+}
+/* =========================================================
+   HOROSCOPE / KUNDLI
+========================================================= */
+
+.horoscope-section {
+  width: 100%;
+  max-width: none;
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.horoscope-box {
+  width: 100%;
+  min-height: 360px;
+  padding: 70px 75px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(196, 154, 82, 0.25),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 10% 100%,
+      rgba(255, 255, 255, 0.06),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #4d111b 0%,
+      #5c1723 50%,
+      #3d0d16 100%
+    );
+
+  color: white;
+
+  box-shadow: 0 25px 70px rgba(74, 26, 33, 0.20);
+}
+
+/* Decorative border */
+
+.horoscope-box::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+
+  border: 1px solid rgba(196, 154, 82, 0.25);
+
+  pointer-events: none;
+}
+
+/* Decorative stars */
+
+.horoscope-box::after {
+  content: "✦  ✧  ✦";
+
+  position: absolute;
+  top: 28px;
+  right: 45px;
+
+  color: var(--gold);
+  font-size: 25px;
+  letter-spacing: 12px;
+
+  opacity: 0.65;
+}
+
+/* Left content */
+
+.horoscope-box > div {
+  position: relative;
+  z-index: 2;
+}
+
+.horoscope-box .section-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.horoscope-box h2 {
+  font-family: "Cormorant Garamond", serif;
+
+  color: #fffaf3;
+
+  font-size: clamp(48px, 5vw, 68px);
+
+  line-height: 0.95;
+
+  font-weight: 600;
+
+  margin: 14px 0 20px;
+}
+
+.horoscope-box > div > p:not(.section-label) {
+  max-width: 650px;
+
+  color: #eadbd5;
+
+  font-size: 15px;
+
+  line-height: 1.9;
+}
+
+/* Birth details */
+
+.birth-details {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+.birth-details span {
+  padding: 10px 15px;
+
+  color: #eadfd8;
+
+  font-size: 12px;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  border: 1px solid rgba(196, 154, 82, 0.22);
+
+  transition: all 0.3s ease;
+}
+
+.birth-details span:hover {
+  background: rgba(196, 154, 82, 0.10);
+
+  border-color: rgba(196, 154, 82, 0.55);
+
+  transform: translateY(-2px);
+}
+
+.birth-details strong {
+  color: var(--gold);
+
+  margin-right: 5px;
+}
+
+/* Kundli button */
+
+.kundli-button {
+  position: relative;
+  z-index: 2;
+
+  min-width: 175px;
+  min-height: 56px;
+
+  padding: 0 28px;
+
+  background: var(--gold);
+
+  color: var(--dark-maroon);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1.3px;
+
+  text-transform: uppercase;
+
+  border: 1px solid var(--gold);
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+
+  transition: all 0.3s ease;
+}
+
+.kundli-button:hover {
+  background: #e0bd76;
+
+  color: var(--dark-maroon);
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-content {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 90px;
+
+  align-items: stretch;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-info > h3 {
+  font-family: "Cormorant Garamond", serif;
+
+  color: var(--dark-maroon);
+
+  font-size: clamp(48px, 5vw, 64px);
+
+  line-height: 0.95;
+
+  font-weight: 600;
+
+  max-width: 600px;
+}
+
+.contact-info > p {
+  max-width: 600px;
+
+  color: var(--muted);
+
+  font-size: 15px;
+
+  line-height: 1.9;
+
+  margin: 22px 0 30px;
+}
+
+
+/* Contact cards */
+
+.contact-card {
+  position: relative;
+
+  padding: 22px 25px;
+
+  margin-bottom: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.95),
+      rgba(255,255,255,0.70)
+    );
+
+  border: 1px solid var(--border);
+
+  border-left: 3px solid var(--gold);
+
+  box-shadow: 0 10px 30px rgba(74, 26, 33, 0.05);
+
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateX(7px);
+
+  border-left-color: var(--maroon);
+
+  box-shadow: 0 18px 40px rgba(74, 26, 33, 0.10);
+}
+
+.contact-card span {
+  color: var(--gold);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.contact-card h3 {
+  color: var(--dark-maroon);
+
+  font-size: 17px;
+
+  margin-top: 6px;
+}
+
+
+/* WhatsApp */
+
+.whatsapp-button {
+  width: fit-content;
+
+  min-height: 54px;
+
+  margin-top: 12px;
+
+  padding: 0 30px;
+
+  background: var(--maroon);
+
+  color: white;
+
+  border: 1px solid var(--maroon);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+
+  transition: all 0.3s ease;
+}
+
+.whatsapp-button:hover {
+  background: var(--dark-maroon);
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 15px 35px rgba(116, 31, 44, 0.25);
+}
+
+
+/* Quote */
+
+.contact-message {
+  min-height: 450px;
+
+  padding: 65px;
+
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  text-align: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(196, 154, 82, 0.16),
+      transparent 58%
+    ),
+    linear-gradient(
+      145deg,
+      #f5eadb,
+      #efe1d0
+    );
+
+  border: 1px solid rgba(196, 154, 82, 0.45);
+
+  box-shadow: 0 18px 45px rgba(74, 26, 33, 0.07);
+}
+
+.contact-message::before {
+  content: "“";
+
+  position: absolute;
+
+  top: 20px;
+  left: 35px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  color: var(--gold);
+
+  font-size: 120px;
+
+  line-height: 1;
+
+  opacity: 0.45;
+}
+
+.contact-message::after {
+  content: "✦";
+
+  position: absolute;
+
+  right: 35px;
+  bottom: 25px;
+
+  color: var(--gold);
+
+  font-size: 28px;
+
+  opacity: 0.6;
+}
+
+.contact-message p {
+  position: relative;
+  z-index: 2;
+
+  max-width: 600px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  color: var(--dark-maroon);
+
+  font-size: clamp(36px, 4vw, 52px);
+
+  line-height: 1.15;
+
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+  width: 100%;
+
+  padding: 80px 25px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(196, 154, 82, 0.12),
+      transparent 35%
+    ),
+    var(--dark-maroon);
+
+  color: white;
+}
+
+.footer-content {
+  max-width: 700px;
+
+  margin: auto;
+}
+
+.footer-content h3 {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 45px;
+
+  font-weight: 600;
+
+  color: #fffaf3;
+}
+
+.footer-content p {
+  color: #d9c8c1;
+
+  font-size: 13px;
+
+  letter-spacing: 0.5px;
+
+  margin-top: 8px;
+}
+
+.footer-line {
+  width: 70px;
+
+  height: 1px;
+
+  background: var(--gold);
+
+  margin: 27px auto;
+}
+
+.copyright {
+  font-size: 11px !important;
+
+  opacity: 0.75;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .nav-container {
+    width: 94%;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 0.9fr;
+
+    gap: 45px;
+
+    padding: 70px 0;
+  }
+
+  .hero h1 {
+    font-size: 82px;
+  }
+
+  .photo-frame {
+    height: 520px;
+  }
+
+  .photo-decoration {
+    height: 520px;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preferences-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .horoscope-box {
+    padding: 60px 50px;
+  }
+
+  .contact-content {
+    gap: 50px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .nav-container {
+    min-height: 70px;
+
+    justify-content: center;
+  }
+
+  .logo {
+    font-size: 27px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    width: 100%;
+
+    min-height: auto;
+
+    padding: 70px 25px 100px;
+
+    grid-template-columns: 1fr;
+
+    text-align: center;
+
+    gap: 65px;
+  }
+
+  .hero-content {
+    max-width: 700px;
+
+    margin: auto;
+  }
+
+  .hero-small-text {
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(65px, 18vw, 100px);
+
+    letter-spacing: -1px;
+  }
+
+  .designation {
+    font-size: 17px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-details {
+    justify-content: center;
+  }
+
+  .hero-detail {
+    text-align: left;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-right {
+    width: 100%;
+  }
+
+  .photo-frame {
+    width: min(430px, 90vw);
+
+    height: 520px;
+  }
+
+  .photo-decoration {
+    width: min(430px, 90vw);
+
+    height: 520px;
+
+    right: 0;
+
+    bottom: -18px;
+  }
+
+
+  /* SECTIONS */
+
+  .section {
+    width: 100%;
+
+    padding: 85px 25px;
+  }
+
+  .section-title {
+    margin-bottom: 45px;
+  }
+
+  .section-title h2 {
+    font-size: 52px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+  }
+
+
+  /* GRIDS */
+
+  .details-grid,
+  .education-content,
+  .family-grid,
+  .preferences-grid,
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+
+
+  .personal-section,
+  .family-section,
+  .preferences-section,
+  .horoscope-section {
+    padding-left: 25px;
+
+    padding-right: 25px;
+  }
+
+
+  /* GALLERY */
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-rows: 230px 230px 230px;
+  }
+
+  .gallery-item.large {
+    grid-column: span 2;
+
+    grid-row: span 1;
+  }
+
+
+  /* HOROSCOPE */
+
+  .horoscope-box {
+    min-height: auto;
+
+    padding: 50px 28px;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 35px;
+  }
+
+  .horoscope-box::before {
+    inset: 10px;
+  }
+
+  .horoscope-box::after {
+    top: 20px;
+
+    right: 25px;
+
+    font-size: 18px;
+
+    letter-spacing: 6px;
+  }
+
+  .horoscope-box h2 {
+    font-size: 48px;
+
+    max-width: 300px;
+  }
+
+  .birth-details {
+    flex-direction: column;
+
+    gap: 9px;
+  }
+
+  .birth-details span {
+    width: 100%;
+  }
+
+  .kundli-button {
+    width: 100%;
+  }
+
+
+  /* CONTACT */
+
+  .contact-content {
+    gap: 45px;
+  }
+
+  .contact-info > h3 {
+    font-size: 48px;
+  }
+
+  .contact-message {
+    min-height: 300px;
+
+    padding: 40px 30px;
+  }
+
+  .contact-message p {
+    font-size: 36px;
+  }
+
+  .contact-message::before {
+    left: 20px;
+
+    font-size: 90px;
+  }
+
+
+  /* FOOTER */
+
+  footer {
+    padding: 65px 20px;
+  }
+
+  .footer-content h3 {
+    font-size: 38px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .hero {
+    padding-left: 18px;
+
+    padding-right: 18px;
+  }
+
+  .hero h1 {
+    font-size: 62px;
+  }
+
+  .hero-detail {
+    width: 100%;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .whatsapp-button {
+    width: 100%;
+  }
+
+  .photo-frame {
+    height: 440px;
+  }
+
+  .photo-decoration {
+    height: 440px;
+  }
+
+  .section {
+    padding: 70px 18px;
+  }
+
+  .section-title h2 {
+    font-size: 46px;
+  }
+
+  .detail-card,
+  .education-card,
+  .career-card,
+  .family-card,
+  .preference-card {
+    padding: 25px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+
+    grid-template-rows: repeat(4, 280px);
+  }
+
+  .gallery-item.large {
+    grid-column: span 1;
+  }
+
+  .hobby-card {
+    width: 100%;
+  }
+
+  .horoscope-box {
+    padding: 40px 22px;
+  }
+
+  .horoscope-box h2 {
+    font-size: 42px;
+  }
+
+  .contact-info > h3 {
+    font-size: 42px;
+  }
+
+  .contact-message p {
+    font-size: 30px;
+  }
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+  .navbar,
+  .hero-buttons,
+  .whatsapp-button,
+  .kundli-button {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .section {
+    padding: 45px 20px;
+  }
+}
+/* =========================================================
+   SMALL MOBILE — PREMIUM RESPONSIVE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .hero {
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-bottom: 80px;
+  }
+
+  .hero h1 {
+    font-size: 62px;
+    line-height: 0.86;
+  }
+
+  .hero-detail {
+    width: 100%;
+    padding: 17px 20px;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .whatsapp-button,
+  .kundli-button {
+    width: 100%;
+  }
+
+  .photo-frame {
+    width: min(390px, 88vw);
+    height: 440px;
+    padding: 10px;
+  }
+
+  .photo-decoration {
+    width: min(390px, 88vw);
+    height: 440px;
+    right: 0;
+    bottom: -16px;
+  }
+
+  .section {
+    padding: 70px 18px;
+  }
+
+  .section-title {
+    margin-bottom: 40px;
+  }
+
+  .section-title h2 {
+    font-size: 46px;
+    line-height: 0.95;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+
+  /* ================= CARDS ================= */
+
+  .detail-card,
+  .education-card,
+  .career-card,
+  .family-card,
+  .preference-card {
+    padding: 25px;
+  }
+
+  .detail-card {
+    min-height: 145px;
+  }
+
+  .detail-card h3 {
+    font-size: 29px;
+  }
+
+  .education-card h3,
+  .career-card h3 {
+    font-size: 37px;
+  }
+
+
+  /* ================= FAMILY ================= */
+
+  .family-card {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .family-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .family-card h3 {
+    font-size: 14px;
+  }
+
+
+  /* ================= HOBBIES ================= */
+
+  .hobby-card {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 24px;
+  }
+
+
+  /* ================= GALLERY ================= */
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 280px);
+    gap: 14px;
+  }
+
+  .gallery-item.large {
+    grid-column: span 1;
+  }
+
+
+  /* ================= HOROSCOPE ================= */
+
+  .horoscope-box {
+    padding: 38px 24px;
+  }
+
+  .horoscope-box h2 {
+    font-size: 42px;
+  }
+
+  .birth-details span {
+    font-size: 11px;
+  }
+
+  .kundli-button {
+    min-height: 52px;
+  }
+
+
+  /* ================= CONTACT ================= */
+
+  .contact-info > h3 {
+    font-size: 42px;
+  }
+
+  .contact-info > p {
+    font-size: 14px;
+  }
+
+  .contact-card {
+    padding: 20px;
+  }
+
+  .contact-message {
+    min-height: 280px;
+    padding: 30px 22px;
+  }
+
+  .contact-message p {
+    font-size: 30px;
+  }
+
+
+  /* ================= FOOTER ================= */
+
+  footer {
+    padding: 60px 18px;
+  }
+
+  .footer-content h3 {
+    font-size: 36px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1800px) {
+
+  .hero,
+  .section,
+  .nav-container {
+    max-width: 1900px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 130px;
+  }
+
+  .hero h1 {
+    font-size: 150px;
+  }
+
+  .photo-frame,
+  .photo-decoration {
+    width: 600px;
+    max-width: 600px;
+    height: 720px;
+  }
+
+  .section {
+    padding-top: 150px;
+    padding-bottom: 150px;
+  }
+
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+  .navbar,
+  .hero-buttons,
+  .whatsapp-button,
+  .kundli-button {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .section {
+    padding: 45px 20px;
+  }
+
+  .detail-card,
+  .education-card,
+  .career-card,
+  .family-card,
+  .preference-card,
+  .contact-card {
+    box-shadow: none !important;
+  }
+
+}

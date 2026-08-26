@@ -1,0 +1,146 @@
+/* =========================================================
+   PREMIUM NAVBAR
+========================================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+
+  background: rgba(250, 245, 236, 0.90);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  border-bottom: 1px solid rgba(196, 154, 82, 0.22);
+
+  box-shadow: 0 8px 30px rgba(74, 26, 33, 0.06);
+}
+
+.nav-container {
+  width: min(94%, 1800px);
+  min-height: 86px;
+
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 40px;
+}
+
+.logo {
+  position: relative;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 34px;
+  font-weight: 700;
+
+  color: var(--maroon);
+
+  white-space: nowrap;
+
+  letter-spacing: 0.3px;
+
+  transition: all 0.35s ease;
+}
+
+.logo::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -5px;
+
+  width: 32px;
+  height: 2px;
+
+  background: var(--gold);
+
+  transition: width 0.35s ease;
+}
+
+.logo:hover {
+  color: var(--dark-maroon);
+}
+
+.logo:hover::after {
+  width: 100%;
+}
+
+.nav-links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 34px;
+}
+
+.nav-links a {
+  position: relative;
+
+  padding: 8px 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+
+  transition: all 0.3s ease;
+}
+
+.nav-links a::before {
+  content: "✦";
+
+  position: absolute;
+
+  left: 50%;
+  top: -13px;
+
+  transform: translateX(-50%) scale(0);
+
+  color: var(--gold);
+
+  font-size: 9px;
+
+  transition: transform 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: -5px;
+
+  width: 0;
+  height: 1.5px;
+
+  transform: translateX(-50%);
+
+  background: var(--gold);
+
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--maroon);
+
+  transform: translateY(-2px);
+}
+
+.nav-links a:hover::before {
+  transform: translateX(-50%) scale(1);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
